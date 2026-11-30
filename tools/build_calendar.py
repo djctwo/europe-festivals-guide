@@ -12,7 +12,7 @@ Rewrites only these marked parts of index.html:
 Map pins are built in the browser from the cards, so there is no second list to keep in sync.
 
 events.json fields per event:
-  name, country (DE|FR|BE|NL|LU), location, lat, lng, start, end (YYYY-MM-DD),
+  name, country (see COUNTRY_NAME), location, lat, lng, start, end (YYYY-MM-DD),
   dates_display (prefix "~" when projected), status (verified|projected),
   link, desc, distance, optional: ongoing (bool), basis, source, note.
 """
@@ -25,9 +25,19 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX, DATA, MARKETS = ROOT / "index.html", ROOT / "events.json", ROOT / "markets.json"
 EARLIEST = "2026-11-01"           # nothing older than this goes on the page
 LAST = "2027-12-31"               # calendar horizon
-BBOX = (42.0, 54.5, -1.5, 14.5)   # lat_min, lat_max, lng_min, lng_max (~5h drive radius plus margin)
-COUNTRIES = {"DE", "FR", "BE", "NL", "LU"}
-COUNTRY_NAME = {"DE": "Germany", "FR": "France", "BE": "Belgium", "NL": "Netherlands", "LU": "Luxembourg"}
+BBOX = (27.5, 71.5, -18.5, 30.0)  # lat_min, lat_max, lng_min, lng_max (Canaries/Madeira to Lapland/Baltics)
+COUNTRY_NAME = {"DE": "Germany", "FR": "France", "BE": "Belgium", "NL": "Netherlands", "LU": "Luxembourg",
+                "CH": "Switzerland", "AT": "Austria",
+                "IT": "Italy", "ES": "Spain", "PT": "Portugal", "GR": "Greece", "HR": "Croatia",
+                "UK": "United Kingdom", "IE": "Ireland",
+                "NO": "Norway", "SE": "Sweden", "EE": "Estonia", "LV": "Latvia", "LT": "Lithuania"}
+COUNTRIES = set(COUNTRY_NAME)
+# Colour + filter group. The five core countries keep their own colour; the headline countries share one per region.
+REGION = {"DE": "de", "FR": "fr", "BE": "be", "NL": "nl", "LU": "lu",
+          "CH": "alps", "AT": "alps",
+          "IT": "south", "ES": "south", "PT": "south", "GR": "south", "HR": "south",
+          "UK": "isles", "IE": "isles",
+          "NO": "north", "SE": "north", "EE": "north", "LV": "north", "LT": "north"}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
 
@@ -89,6 +99,14 @@ def date_bits(display):
     return (d[1:].strip(), True) if d.startswith("~") else (d, False)
 
 
+def travel(dist):
+    """Car icon for drives; plane icon for "✈ ..." flight times (the ✈ comes from the data)."""
+    d = dist.strip()
+    if d.startswith("✈"):
+        return f'<span class="drive fly">{e(d[1:].strip())}</span>'
+    return f'<span class="drive">{e(d)}</span>'
+
+
 def card(ev, month, market=False):
     c = ev["country"]
     chip, est = date_bits(ev["dates_display"])
@@ -97,7 +115,7 @@ def card(ev, month, market=False):
             else f'<p class="card-desc">{e(ev["desc"])}</p>')
     link = (f'<a class="link" href="{e(ev["link"])}" target="_blank" rel="noopener">Official site &rarr;</a>'
             if ev.get("link") else "")
-    return f"""            <article class="card{' market' if market else ''}" style="--c:var(--c-{c.lower()})" data-lat="{ev['lat']:.4f}" data-lng="{ev['lng']:.4f}" data-month="{month}" data-country="{c}" data-dates="{ev['start']}">
+    return f"""            <article class="card{' market' if market else ''}" style="--c:var(--c-{REGION[c]})" data-lat="{ev['lat']:.4f}" data-lng="{ev['lng']:.4f}" data-month="{month}" data-country="{c}" data-region="{REGION[c]}" data-dates="{ev['start']}">
               <div class="card-band"></div>
               <button class="star" type="button" aria-pressed="false" aria-label="Save {e(ev['name'])}">&#9733;</button>
               <div class="card-body">
@@ -105,7 +123,7 @@ def card(ev, month, market=False):
                 <h3 class="card-title">{e(ev['name'])}</h3>
                 <div class="card-dates"><span class="date-chip">{e(chip)}</span>{est_html}</div>
                 {body}
-                <div class="card-foot"><span class="drive">{e(ev['distance'])}</span>{link}</div>
+                <div class="card-foot">{travel(ev['distance'])}{link}</div>
               </div>
             </article>"""
 

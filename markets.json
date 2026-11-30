@@ -527,6 +527,230 @@
      "link": "https://www.vdl.lu/en/visiting/leisure-and-recreation/festivals-fairs-and-events/winterlights-0"
     }
    ]
+  },
+  {
+   "title": "Switzerland & Austria",
+   "markets": [
+    {
+     "name": "Wiener Christkindlmarkt (Rathausplatz)",
+     "country": "AT",
+     "lat": 48.2108,
+     "lng": 16.3576,
+     "start": "2026-11-13",
+     "dates_display": "Nov 13 – Dec 26",
+     "location": "Vienna",
+     "known": "Neo-Gothic City Hall backdrop, Punsch in collectible mugs, tree park, ice skating",
+     "distance": "✈ ~1h15 from Frankfurt",
+     "link": "https://www.christkindlmarkt.at/"
+    },
+    {
+     "name": "Salzburger Christkindlmarkt",
+     "country": "AT",
+     "lat": 47.798,
+     "lng": 13.047,
+     "start": "2026-11-19",
+     "dates_display": "Nov 19 – Jan 1",
+     "location": "Salzburg",
+     "known": "Baroque Domplatz and Residenzplatz, carol singing, Bosna sausages, fortress views",
+     "distance": "~5h30 from KL",
+     "link": "https://www.christkindlmarkt.co.at/"
+    },
+    {
+     "name": "Basler Weihnachtsmarkt",
+     "country": "CH",
+     "lat": 47.5547,
+     "lng": 7.5886,
+     "start": "2026-11-26",
+     "dates_display": "Nov 26 – Dec 23",
+     "location": "Basel",
+     "known": "Switzerland's largest, Barfüsserplatz and Münsterplatz, Läckerli, Märliwald fairy-tale forest",
+     "distance": "~2h45 from KL",
+     "link": "https://www.basel.com/de/veranstaltungen/weihnachten/weihnachtsmarkt"
+    },
+    {
+     "name": "Polarzauber (Zurich Main Station)",
+     "country": "CH",
+     "lat": 47.3779,
+     "lng": 8.5403,
+     "start": "2026-11-19",
+     "dates_display": "Nov 19 – Dec 24",
+     "location": "Zurich",
+     "known": "Europe's largest indoor market, 100+ stalls, giant crystal-decorated tree, all-weather",
+     "distance": "~3h15 from KL",
+     "link": "https://polarzauber.ch/en/"
+    },
+    {
+     "name": "Montreux Noël",
+     "country": "CH",
+     "lat": 46.4312,
+     "lng": 6.9107,
+     "start": "2026-11-20",
+     "dates_display": "Nov 20 – Dec 24",
+     "location": "Montreux",
+     "known": "Lakeside chalets on Lake Geneva, flying Santa, Chillon Castle and Rochers-de-Naye add-ons",
+     "distance": "~5h from KL",
+     "link": "https://www.montreuxnoel.com/"
+    }
+   ]
+  },
+  {
+   "title": "Southern Europe",
+   "markets": [
+    {
+     "name": "Bolzano Christmas Market (Christkindlmarkt)",
+     "country": "IT",
+     "lat": 46.4983,
+     "lng": 11.3548,
+     "start": "2026-11-26",
+     "dates_display": "Nov 26 – Jan 6",
+     "location": "Bolzano",
+     "known": "Italy's biggest, Piazza Walther, South Tyrolean speck, Zelten, Dolomites setting",
+     "distance": "~6h30 from KL",
+     "link": "https://www.suedtirol.info/en/en/experiences-and-events/events-south-tyrol/pdp-event.EE84697F880644F5B85FC1976A6EDFB8.christmas-market-of-bolzano--27.bolzano-bozen"
+    },
+    {
+     "name": "Advent in Zagreb",
+     "country": "HR",
+     "lat": 45.8131,
+     "lng": 15.9772,
+     "start": "2026-11-28",
+     "dates_display": "Nov 28 – Jan 7",
+     "location": "Zagreb",
+     "known": "Repeated Best Christmas Market in Europe winner, city-wide, fritule, Ice Park, Upper Town",
+     "distance": "✈ ~1h30 from Frankfurt",
+     "link": "https://www.adventzagreb.hr/"
+    },
+    {
+     "name": "Fira de Santa Llúcia",
+     "country": "ES",
+     "lat": 41.384,
+     "lng": 2.1762,
+     "start": "2026-11-27",
+     "dates_display": "Nov 27 – Dec 23",
+     "location": "Barcelona",
+     "known": "Running since 1786 by the Cathedral, nativity figures, caganer, tió de Nadal",
+     "distance": "✈ ~2h from Frankfurt",
+     "link": "https://firadesantallucia.cat/"
+    },
+    {
+     "name": "Óbidos Vila Natal",
+     "country": "PT",
+     "lat": 39.3606,
+     "lng": -9.1571,
+     "start": "2026-11-27",
+     "dates_display": "Nov 27 – Jan 3",
+     "location": "Óbidos",
+     "known": "Walled medieval town turned Christmas village, ice rink, ginjinha in chocolate cups",
+     "distance": "✈ ~3h from Frankfurt (Lisbon) + ~1h by road",
+     "link": "https://www.obidosvilanatal.pt/"
+    }
+   ]
+  },
+  {
+   "title": "UK & Ireland",
+   "markets": [
+    {
+     "name": "Edinburgh's Christmas",
+     "country": "UK",
+     "lat": 55.952,
+     "lng": -3.1935,
+     "start": "2026-11-14",
+     "dates_display": "Nov 14 – Jan 3",
+     "location": "Edinburgh",
+     "known": "Princes Street Gardens market under the castle, Big Wheel, Star Flyer, Hogmanay run-up",
+     "distance": "✈ ~2h from Frankfurt",
+     "link": "https://www.edinburghschristmas.com/"
+    },
+    {
+     "name": "Hyde Park Winter Wonderland",
+     "country": "UK",
+     "lat": 51.5073,
+     "lng": -0.159,
+     "start": "2026-11-19",
+     "dates_display": "Nov 19 – Jan 3",
+     "location": "London",
+     "known": "Huge festive fair, Bavarian village, rides, ice rink, circus and ice shows",
+     "distance": "✈ ~1h35 from Frankfurt",
+     "link": "https://hydeparkwinterwonderland.com/"
+    },
+    {
+     "name": "Galway Continental Christmas Market",
+     "country": "IE",
+     "lat": 53.2743,
+     "lng": -9.049,
+     "start": "2026-11-06",
+     "dates_display": "Nov 6 – Dec 22",
+     "location": "Galway",
+     "known": "Eyre Square wooden chalets, Big Wheel, beer tent, Irish crafts",
+     "distance": "✈ ~2h from Frankfurt (Dublin) + ~2h30 by road",
+     "link": "https://galwaychristmasmarket.ie/"
+    }
+   ]
+  },
+  {
+   "title": "Nordics & Baltics",
+   "markets": [
+    {
+     "name": "Tallinn Christmas Market",
+     "country": "EE",
+     "lat": 59.4372,
+     "lng": 24.7453,
+     "start": "2026-11-20",
+     "dates_display": "Nov 20 – Jan 6",
+     "location": "Tallinn",
+     "known": "Medieval Town Hall Square, historic Christmas-tree tradition, mulled wine, sauerkraut and blood sausage",
+     "distance": "✈ ~2h20 from Frankfurt",
+     "link": "https://www.christmasmarket.ee/"
+    },
+    {
+     "name": "Riga Christmas Market (Dome Square)",
+     "country": "LV",
+     "lat": 56.949,
+     "lng": 24.1047,
+     "start": "2026-11-27",
+     "dates_display": "~Nov 27 – Jan 3",
+     "location": "Riga",
+     "known": "Old Town Dome Square, 'first decorated Christmas tree' legend, Latvian crafts, piparkūkas",
+     "distance": "✈ ~2h from Frankfurt",
+     "link": "https://www.liveriga.com/en/14135-christmas-in-riga"
+    },
+    {
+     "name": "Vilnius Christmas Market and Tree (Cathedral Square)",
+     "country": "LT",
+     "lat": 54.6858,
+     "lng": 25.2877,
+     "start": "2026-11-28",
+     "dates_display": "Nov 28 – Dec 27",
+     "location": "Vilnius",
+     "known": "Famously inventive Cathedral Square tree, carousel, Lithuanian crafts and food",
+     "distance": "✈ ~2h from Frankfurt",
+     "link": "https://www.govilnius.lt/christmas-2026-starts-early-in-vilnius-festive-dates-announced"
+    },
+    {
+     "name": "Skansen Christmas Market",
+     "country": "SE",
+     "lat": 59.327,
+     "lng": 18.1036,
+     "start": "2026-11-27",
+     "dates_display": "Nov 27 – Dec 20",
+     "location": "Stockholm",
+     "known": "Open-air museum since 1903, Fri–Sun only, Swedish crafts, glögg, folk dancing",
+     "distance": "✈ ~2h10 from Frankfurt",
+     "link": "https://www.skansen.se/en/"
+    },
+    {
+     "name": "Jul i Vinterland (Spikersuppa)",
+     "country": "NO",
+     "lat": 59.9136,
+     "lng": 10.7365,
+     "start": "2026-11-07",
+     "dates_display": "Nov 7 – Jan 3",
+     "location": "Oslo",
+     "known": "Karl Johans gate stalls, Spikersuppa ice rink, Ferris wheel, Norwegian treats",
+     "distance": "✈ ~2h from Frankfurt",
+     "link": "https://www.julivinterland.no/"
+    }
+   ]
   }
  ],
  "trips": [
@@ -633,12 +857,36 @@
    "Speyer"
   ],
   [
+   "Jan 7:",
+   "Zagreb"
+  ],
+  [
+   "Jan 6:",
+   "Bolzano · Tallinn"
+  ],
+  [
    "Jan 2–6:",
    "Burg Hohenzollern · Koblenz · Brussels · Ghent · Valkenburg · Amsterdam (Winter Paradise) · Luxembourg City · Paris Tuileries"
   ],
   [
+   "Jan 3:",
+   "Edinburgh · London · Riga · Oslo · Óbidos"
+  ],
+  [
+   "Jan 1:",
+   "Salzburg"
+  ],
+  [
    "Dec 27–30:",
    "Colmar · Metz · Lille · Liège · Maastricht"
+  ],
+  [
+   "Dec 27:",
+   "Vilnius"
+  ],
+  [
+   "Dec 26:",
+   "Vienna"
   ]
  ]
 }
