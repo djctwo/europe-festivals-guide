@@ -10,6 +10,7 @@ Single-page public guide (`index.html`) to festivals, carnivals, wine fests and 
 - The script refuses to build if an event starts before 2026-11-01 or after 2027-12-31, lacks a field or coordinates, sits outside the region box, repeats a name+start, leaves a month empty, or breaks the date rule below.
 - **Date rule:** `status: "verified"` = a 2027 (or 2026) date read from an official/reliable source page, shown plain. `status: "projected"` = estimated from the usual pattern; `dates_display` must start with `~`, which renders as the hand-written **est.** tag. Each projected event carries a one-line `basis`.
 - Month notes (carnival week, Totensonntag 2027) live in `MONTH_NOTES` in the build script.
+- **Filters are multi-select (2026-11-30):** tap several month chips and/or several country/region chips; OR within a row, AND across rows; "All" clears its row; the status line shows "tap more to combine" after the first pick. State lives in the `months` / `places` arrays in the filter script.
 - Map pins are built in the browser from the cards (one pin per location, popup lists everything there), so there is no second list to keep in sync. Filters also filter the pins.
 - Favourites are stored in localStorage under `kl-expat-favorites` (old key kept so saved stars survive), keyed by event name.
 

@@ -7871,16 +7871,27 @@ footer p{margin-top:12px;font-size:14px;max-width:60ch;margin-left:auto;margin-r
   }
 
   // ---------- filters ----------
-  var activeMonth = 'all', activeCountry = 'all', favOnly = false;
+  // Months and places are multi-select: tap chips to add or remove them; "All" clears the row.
+  // Within a row the choices are OR'd (Jun or Jul); across rows they're AND'd (Jun/Jul in Spain/Italy).
+  var months = [], places = [], favOnly = false;
   var statusEl = document.getElementById('bar-status');
-  function setPressed(group, btn) {
-    group.querySelectorAll('.chip').forEach(function (b) { var on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  function paint(group, attr, list) {
+    group.querySelectorAll('[data-' + attr + ']').forEach(function (b) {
+      var v = b.dataset[attr], on = v === 'all' ? !list.length : list.indexOf(v) !== -1;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function toggle(list, v) {
+    if (v === 'all') { list.length = 0; return false; }
+    var i = list.indexOf(v);
+    if (i === -1) { list.push(v); return true; }
+    list.splice(i, 1); return false;
   }
   function apply() {
     var shown = 0;
     cards.forEach(function (c) {
-      var ok = (activeMonth === 'all' || c.dataset.month === activeMonth) &&
-               (activeCountry === 'all' || c.dataset.country === activeCountry || c.dataset.region === activeCountry) &&
+      var ok = (!months.length || months.indexOf(c.dataset.month) !== -1) &&
+               (!places.length || places.indexOf(c.dataset.country) !== -1 || places.indexOf(c.dataset.region) !== -1) &&
                (!favOnly || favorites.indexOf(favId(c)) !== -1);
       c.classList.toggle('hidden', !ok);
       if (ok) shown++;
@@ -7891,28 +7902,30 @@ footer p{margin-top:12px;font-size:14px;max-width:60ch;margin-left:auto;margin-r
     document.querySelectorAll('[data-group]').forEach(function (g) {
       g.classList.toggle('hidden', !g.querySelector('.card:not(.hidden)'));
     });
-    var filtered = activeMonth !== 'all' || activeCountry !== 'all' || favOnly;
-    var extras = document.querySelector('[data-extras]'); if (extras) extras.classList.toggle('hidden', filtered);
+    var filtered = months.length || places.length || favOnly;
+    var extras = document.querySelector('[data-extras]'); if (extras) extras.classList.toggle('hidden', !!filtered);
     var marketsVisible = !!document.querySelector('#markets .card:not(.hidden)');
     document.getElementById('markets').style.display = (filtered && !marketsVisible) ? 'none' : '';
     document.getElementById('empty').classList.toggle('show', shown === 0);
-    statusEl.innerHTML = filtered ? ('Showing ' + shown + ' of ' + cards.length + ' &middot; <button type="button" data-reset>Clear filters</button>') : '';
+    var hint = (months.length + places.length === 1) ? ' &middot; tap more to combine' : '';
+    statusEl.innerHTML = filtered ? ('Showing ' + shown + ' of ' + cards.length + hint + ' &middot; <button type="button" data-reset>Clear filters</button>') : '';
     refreshMap();
   }
   var monthGroup = document.getElementById('month-filters'), countryGroup = document.getElementById('country-filters');
   monthGroup.addEventListener('click', function (e) {
     var b = e.target.closest('[data-month]'); if (!b) return;
-    setPressed(monthGroup, b); activeMonth = b.dataset.month; apply();
-    if (activeMonth !== 'all') { var sec = document.getElementById('m-' + activeMonth) || document.getElementById('markets'); if (sec) sec.scrollIntoView({ behavior: 'smooth' }); }
+    var added = toggle(months, b.dataset.month);
+    paint(monthGroup, 'month', months); apply();
+    if (added) { var sec = document.getElementById('m-' + b.dataset.month) || document.getElementById('markets'); if (sec) sec.scrollIntoView({ behavior: 'smooth' }); }
   });
   countryGroup.addEventListener('click', function (e) {
     var b = e.target.closest('[data-country]'); if (!b) return;
-    countryGroup.querySelectorAll('[data-country]').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    activeCountry = b.dataset.country; apply(); frameMap();
+    toggle(places, b.dataset.country);
+    paint(countryGroup, 'country', places); apply(); frameMap();
   });
-  // Re-frame the map on the chosen country/region (the far-flung regions sit off the default view).
+  // Re-frame the map on the chosen countries/regions (the far-flung regions sit off the default view).
   function frameMap() {
-    if (activeCountry === 'all') { map.setView([49.6, 6.6], 6); return; }
+    if (!places.length) { map.setView([49.6, 6.6], 6); return; }
     var pts = order.map(function (k) { return spots[k]; }).filter(function (s) { return s.visible; }).map(function (s) { return [s.lat, s.lng]; });
     if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 8 });
   }
@@ -7922,9 +7935,8 @@ footer p{margin-top:12px;font-size:14px;max-width:60ch;margin-left:auto;margin-r
   });
   document.addEventListener('click', function (e) {
     if (!e.target.closest('[data-reset]')) return;
-    activeMonth = 'all'; activeCountry = 'all'; favOnly = false;
-    setPressed(monthGroup, monthGroup.querySelector('[data-month="all"]'));
-    countryGroup.querySelectorAll('[data-country]').forEach(function (x) { var on = x.dataset.country === 'all'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    months.length = 0; places.length = 0; favOnly = false;
+    paint(monthGroup, 'month', months); paint(countryGroup, 'country', places);
     favBtn.classList.remove('on'); favBtn.setAttribute('aria-pressed', 'false'); apply(); frameMap();
   });
 
