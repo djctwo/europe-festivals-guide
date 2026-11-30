@@ -99,6 +99,33 @@ def date_bits(display):
     return (d[1:].strip(), True) if d.startswith("~") else (d, False)
 
 
+def span_months(ev):
+    """Calendar month keys an event runs in (clipped to the calendar window)."""
+    if ev.get("ongoing"):
+        return ["ongoing"]
+    a, b = ev["start"][:7], ev.get("end", ev["start"])[:7]
+    return [k for k in month_keys() if a <= k <= b]
+
+
+def anchor(ev):
+    return "ev-" + re.sub(r"[^a-z0-9]+", "-", (ev["name"] + "-" + ev["start"]).lower()).strip("-")
+
+
+def short_date(iso):
+    d = date.fromisoformat(iso)
+    return f"{MONTHS[d.month-1][:3]} {d.day}"
+
+
+def still_item(ev):
+    """One line in a month's "Still on from earlier" list. Carries the same data the map and filters read from a card."""
+    c = ev["country"]
+    chip, est = date_bits(ev["dates_display"])
+    return (f'<li data-country="{c}" data-region="{REGION[c]}" data-name="{e(ev["name"])}" data-date="{e(chip)}"'
+            f'{" data-est" if est else ""} data-drive="{e(ev["distance"].lstrip("✈ ").strip())}" data-lat="{ev["lat"]:.4f}" data-lng="{ev["lng"]:.4f}">'
+            f'<i class="dot" style="--c:var(--c-{REGION[c]})"></i><a href="#{anchor(ev)}" data-jump>{e(ev["name"])}</a>'
+            f'<span>{e(ev["location"])} &middot; until {"~" if est else ""}{short_date(ev["end"])}</span></li>')
+
+
 def travel(dist):
     """Car icon for drives; plane icon for "✈ ..." flight times (the ✈ comes from the data)."""
     d = dist.strip()
@@ -115,7 +142,7 @@ def card(ev, month, market=False):
             else f'<p class="card-desc">{e(ev["desc"])}</p>')
     link = (f'<a class="link" href="{e(ev["link"])}" target="_blank" rel="noopener">Official site &rarr;</a>'
             if ev.get("link") else "")
-    return f"""            <article class="card{' market' if market else ''}" style="--c:var(--c-{REGION[c]})" data-lat="{ev['lat']:.4f}" data-lng="{ev['lng']:.4f}" data-month="{month}" data-country="{c}" data-region="{REGION[c]}" data-dates="{ev['start']}">
+    return f"""            <article class="card{' market' if market else ''}" id="{anchor(ev)}" style="--c:var(--c-{REGION[c]})" data-months="{' '.join(span_months(ev))}" data-lat="{ev['lat']:.4f}" data-lng="{ev['lng']:.4f}" data-month="{month}" data-country="{c}" data-region="{REGION[c]}" data-dates="{ev['start']}">
               <div class="card-band"></div>
               <button class="star" type="button" aria-pressed="false" aria-label="Save {e(ev['name'])}">&#9733;</button>
               <div class="card-body">
@@ -153,10 +180,16 @@ def build(events):
         note = MONTH_NOTES.get(k)
         note_html = f'\n        <div class="note">{note}</div>' if note else ""
         n = len(evs)
+        still = [] if k == "ongoing" else sorted(
+            (ev for ev in events if not ev.get("ongoing") and ev["start"][:7] < k <= ev["end"][:7]),
+            key=lambda x: (x["end"], x["name"]))
+        still_html = (f'\n        <div class="still-on" data-still><div class="still-label">Still on from earlier</div><ul>'
+                      + "".join(still_item(ev) for ev in still) + '</ul><button type="button" class="still-more" data-still-more hidden></button></div>') if still else ""
+        count = f"{n} event{'s' if n != 1 else ''}" + (f" &middot; {len(still)} still on" if still else "")
         out.append(f"""<section class="band {cls} scallop month" style="--prev:{prev}" id="m-{k}" data-monthgroup="{k}">
       <div class="wrap reveal">
         <div class="month-head"><div class="month-num" aria-hidden="true">{num}</div>
-          <div><div class="month-yr">{yr}</div><h2 class="month-name">{label}</h2><div class="month-count">{n} event{'s' if n != 1 else ''}</div></div></div>{note_html}
+          <div><div class="month-yr">{yr}</div><h2 class="month-name">{label}</h2><div class="month-count">{count}</div></div></div>{note_html}{still_html}
         <div class="grid">
 {chr(10).join(card(ev, k) for ev in evs)}
         </div>
@@ -174,7 +207,7 @@ def build_markets(data):
         ms = sorted(cat["markets"], key=lambda x: (x["start"], x["name"]))
         total += len(ms)
         for mk in ms:
-            for k in ("name", "country", "lat", "lng", "start", "dates_display", "location", "known", "distance"):
+            for k in ("name", "country", "lat", "lng", "start", "end", "dates_display", "location", "known", "distance"):
                 if mk.get(k) in (None, ""):
                     fail(f"market {mk.get('name')!r}: missing {k}")
         out.append(f"""      <div class="market-group" data-group>
